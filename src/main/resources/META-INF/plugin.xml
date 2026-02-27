@@ -1,0 +1,42 @@
+<idea-plugin>
+    <id>com.idea.plugin.reader</id>
+    <name>Idea Plugin Reader</name>
+    <vendor>example</vendor>
+    <description><![CDATA[
+    Shows a line from a txt file in the status bar. Supports page up/down shortcuts.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <statusBarWidgetFactory
+            id="IdeaPluginReaderStatusBar"
+            implementation="com.idea.plugin.reader.ui.ReaderStatusBarWidgetFactory"/>
+        <applicationConfigurable
+            id="com.idea.plugin.reader.settings"
+            displayName="Text Reader"
+            implementation="com.idea.plugin.reader.settings.ReaderSettingsConfigurable"/>
+    </extensions>
+
+    <actions>
+        <group id="Reader.Actions" text="Reader" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="Reader.PageUp"
+                    class="com.idea.plugin.reader.actions.ReaderPageUpAction"
+                    text="Reader Page Up"
+                    description="Show previous page">
+                <keyboard-shortcut keymap="Default" first-keystroke="alt shift PAGE_UP"/>
+            </action>
+            <action id="Reader.PageDown"
+                    class="com.idea.plugin.reader.actions.ReaderPageDownAction"
+                    text="Reader Page Down"
+                    description="Show next page">
+                <keyboard-shortcut keymap="Default" first-keystroke="alt shift PAGE_DOWN"/>
+            </action>
+            <action id="Reader.Disable"
+                    class="com.idea.plugin.reader.actions.ReaderDisableAction"
+                    text="Reader Disable"
+                    description="Disable text in status bar"/>
+        </group>
+    </actions>
+</idea-plugin>
