@@ -37,6 +37,7 @@
 
 - 上一页：`Alt + Shift + PageUp`
 - 下一页：`Alt + Shift + PageDown`
+- 隐藏：`Alt + Shift + End`
 
 
 
